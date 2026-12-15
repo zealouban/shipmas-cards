@@ -29,12 +29,12 @@ inside the share link itself.
 
 ## Tech
 
-- Single static `index.html`, zero backend, zero runtime dependencies
-  (fonts embedded), deploys anywhere static files are served.
+- Single static `index.html`, zero runtime
+  dependencies (fonts embedded).
 - Card state: JSON → UTF-8 → base64url in the `?c=` parameter
   (Chinese, emoji and punctuation round-trip safely; malformed links
   degrade gracefully back to the editor; older card links still open).
 - Mobile-first, touch + keyboard operable, respects
   `prefers-reduced-motion`.
 
-Built for Merry Shipmas (NERDCONF) — Open Build + Nebius tracks.
+Built for Merry Shipmas (NERDCONF) — Open Build track.

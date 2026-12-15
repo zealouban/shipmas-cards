@@ -953,6 +953,7 @@ button:disabled,.tool-footer button:disabled{opacity:.44;cursor:default}
     <div class="field">
       <div class="message-label"><label for="inMsg">Message</label><button type="button" id="diceBtn"><svg class="icon"><use href="#icon-star"/></svg>Inspire me</button></div>
       <div class="message"><textarea id="inMsg" maxlength="280" placeholder="Write a Christmas wish…" aria-describedby="msgCount"></textarea><span id="msgCount"></span></div>
+      <p id="aiBadge" hidden style="margin:6px 2px 0;font-size:12px;opacity:.75"></p>
     </div>
     <div class="btnrow">
       <button type="button" class="btn primary" id="copyBtn"><svg class="icon"><use href="#icon-link"/></svg><span>Copy share link</span></button>
@@ -2940,9 +2941,11 @@ function edit(){
    field.addEventListener('focus',()=>rest(key!=='to'));
  }
  $('#diceBtn').addEventListener('click',()=>{
+   const badge=$('#aiBadge');
    let g;
    do{g=GREETINGS[Math.floor(Math.random()*GREETINGS.length)]}while(g===state.msg);
    state.msg=$('#inMsg').value=g;render();rest(true);
+   badge.hidden=false;badge.textContent='✨ Inspiration';
  });
  $('#previewBtn').addEventListener('click',()=>{
    // Keep only this history entry's draft. A copied URL always opens as mail.
